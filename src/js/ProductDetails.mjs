@@ -1,4 +1,4 @@
-import { getLocalStorage, imageHandler, setLocalStorage } from "./utils.mjs";
+import { getLocalStorage, setLocalStorage } from "./utils.mjs";
 import { addToCart } from "./cartUtils.mjs";
 
 // Common product detail page
@@ -99,6 +99,107 @@ export default class ProductDetails {
     }
   }
 
+  renderProductImages() {
+  const container = document.getElementById("prod-image");
+  const productImages = this.product.Images;
+
+  const primaryImage =
+    productImages.PrimaryExtraLarge ||
+    productImages.PrimaryLarge ||
+    productImages.PrimaryMedium;
+
+  const extraImages = Array.isArray(productImages.ExtraImages)
+    ? productImages.ExtraImages.filter((image) => image && image.Src)
+    : [];
+
+  const images = [
+    {
+      src: primaryImage,
+      title: "Main product image",
+    },
+    ...extraImages.map((image, index) => ({
+      src: image.Src,
+      title: image.Title || `Product view ${index + 2}`,
+    })),
+  ];
+
+  const picture = document.createElement("picture");
+
+  const largeSource = document.createElement("source");
+  largeSource.media = "(min-width: 1024px)";
+  largeSource.srcset =
+    productImages.PrimaryExtraLarge || primaryImage;
+
+  const mediumSource = document.createElement("source");
+  mediumSource.media = "(min-width: 768px)";
+  mediumSource.srcset =
+    productImages.PrimaryLarge || primaryImage;
+
+  const mainImage = document.createElement("img");
+  mainImage.classList.add("product-gallery__main");
+  mainImage.src =
+    productImages.PrimaryMedium ||
+    productImages.PrimaryLarge ||
+    primaryImage;
+  mainImage.alt = this.product.NameWithoutBrand;
+
+  picture.append(largeSource, mediumSource, mainImage);
+  container.replaceChildren(picture);
+
+  if (images.length < 2) {
+    return;
+  }
+
+  const options = document.createElement("div");
+  options.classList.add("product-gallery__options");
+  options.setAttribute("aria-label", "Product image options");
+
+  images.forEach((image, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.classList.add("product-gallery__option");
+    button.setAttribute("aria-label", `Show ${image.title}`);
+    button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+
+    if (index === 0) {
+      button.classList.add("selected");
+    }
+
+    const thumbnail = document.createElement("img");
+    thumbnail.src = image.src;
+    thumbnail.alt = "";
+
+    button.appendChild(thumbnail);
+
+    button.addEventListener("click", () => {
+      if (index === 0) {
+        picture.replaceChildren(largeSource, mediumSource, mainImage);
+        mainImage.src =
+          productImages.PrimaryMedium ||
+          productImages.PrimaryLarge ||
+          primaryImage;
+        mainImage.alt = this.product.NameWithoutBrand;
+      } else {
+        picture.replaceChildren(mainImage);
+        mainImage.src = image.src;
+        mainImage.alt = `${this.product.NameWithoutBrand} - ${image.title}`;
+      }
+
+      options.querySelectorAll(".product-gallery__option").forEach((option) => {
+        option.classList.remove("selected");
+        option.setAttribute("aria-pressed", "false");
+      });
+
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+    });
+
+    options.appendChild(button);
+  });
+
+  container.appendChild(options);
+}
+
   // Display all available product colors
   renderProductColors() {
     // Get available colors
@@ -198,8 +299,9 @@ export default class ProductDetails {
       product.NameWithoutBrand;
       
     // Display the responsive image
-    document.getElementById("prod-image").innerHTML = 
-    imageHandler(product);
+    // document.getElementById("prod-image").innerHTML = 
+    // imageHandler(product);
+    this.renderProductImages();
 
     // Display product price
     document.getElementById("productPrice").textContent =
