@@ -5,7 +5,7 @@ function convertToJson(res) {
   if (res.ok) {
     return res.json();
   } else {
-    throw new Error("Bad Response");
+    throw { name: 'serviceError', message: res };
   }
 }
 
@@ -46,10 +46,16 @@ export default class ExternalServices {
       },
       body: JSON.stringify(order)
     };
+    try {
+      const response = await fetch(url, options);
+      return await convertToJson(response);
+      }
+    
+    catch (error) {
+      console.log("Error in fetching the data: ", error)
+      throw error;
+    }
 
-    const response = await fetch(url, options);
-
-    return await response.json();
   }
 
 }

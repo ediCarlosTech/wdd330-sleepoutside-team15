@@ -49,6 +49,7 @@ export default class CheckoutProcess {
     }
 
     this.calculateItemSubTotal();
+    this.calculateOrderTotal();
   }
 
   // Calculate and display item subtotal
@@ -124,24 +125,32 @@ export default class CheckoutProcess {
   // Prepare the order information
   async checkout(form) {
 
-    // Get customer information from the form
-    const order = formDataToJSON(form);
+    try {
+      // Get customer information from the form
+      const order = formDataToJSON(form);
 
-    // Calculate final totals
-    this.calculateOrderTotal();
+      // Calculate final totals
+      this.calculateOrderTotal();
 
-    // Add order date
-    order.orderDate = new Date().toISOString();
+      // Add order date
+      order.orderDate = new Date().toISOString();
 
-    // Add order totals
-    order.orderTotal = this.orderTotal.toFixed(2);
-    order.shipping = this.shipping;
-    order.tax = this.tax.toFixed(2);
+      // Add order totals
+      order.orderTotal = this.orderTotal;
+      order.shipping = this.shipping;
+      order.tax = this.tax;
 
-    // Add products to the order
-    order.items = packageItems(this.list);
+      // Add products to the order
+      order.items = packageItems(this.list);
 
-    // Send order to the server
-    return await this.services.checkout(order);
+      // Send order to the server
+      return await this.services.checkout(order);
+    }
+
+    catch (error) {
+      console.log("Error processing your order: ", error)
+      throw error
+    }
+    
   }
 }

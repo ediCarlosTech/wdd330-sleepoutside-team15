@@ -1047,3 +1047,21 @@ header#main-header .cart {
 .comment-form button:hover {
   background-color: var(--tertiary-color);
 }
+
+/* checkout alerts styling */
+
+.hide {
+  display: none;
+}
+
+.alert-list {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #b91c1c;
+  background-color: #fef2f2;
+  color: #7f1d1d;
+}
+
+.alert-list p {
+  margin: 0.25rem 0;
+}
