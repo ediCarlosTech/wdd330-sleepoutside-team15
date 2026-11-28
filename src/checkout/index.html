@@ -16,7 +16,7 @@
   <main class="divider">
     <section class="products">
       <h1>Review & Place your Order</h1>
-
+      <div id="checkout-alerts" class="alert-list hide" role="alert" aria-live="polite"></div>
       <form id="checkoutForm">
         <!-- CUSTOMER INFORMATION-->
 
@@ -41,10 +41,12 @@
           <input type="text" id="city" name="city" autocomplete="address-level2" required />
 
           <label for="state">State:</label>
-          <input type="text" id="state" name="state" autocomplete="address-level1" required />
+          <input type="text" id="state" name="state" autocomplete="address-level1" maxlength="2" pattern="[A-Za-z]{2}"
+            title="Enter a 2-letter state code (e.g., FL)" required />
 
           <label for="zip">Zip Code:</label>
-          <input type="text" id="zip" name="zip" autocomplete="postal-code" required />
+          <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}"
+            title="Enter a 5-digit ZIP code (e.g., 33125)" required />
         </fieldset>
 
         <!-- PAYMENT INFORMATION-->
@@ -55,10 +57,12 @@
           <input type="text" id="cardNumber" name="cardNumber" autocomplete="cc-number" required />
 
           <label for="expiration">Expiration Date:</label>
-          <input type="text" id="expiration" name="expiration" placeholder="MM/YY" autocomplete="cc-exp" required />
+          <input type="text" id="expiration" name="expiration" placeholder="MM/YY" autocomplete="cc-exp" maxlength="5"
+            pattern="(0[1-9]|1[0-2])/[0-9]{2}" title="Enter expiration as MM/YY (e.g., 12/29)" required />
 
           <label for="code">Security Code:</label>
-          <input type="text" id="code" name="code" inputmode="numeric" autocomplete="cc-csc" required />
+          <input type="text" id="code" name="code" inputmode="numeric" autocomplete="cc-csc" maxlength="4" pattern="[0-9]{3,4}"
+            title="Enter a 3- or 4-digit security code" required />
         </fieldset>
 
         <!-- ORDER SUMMARY-->
