@@ -3,7 +3,7 @@ import {
   setLocalStorage,
   loadheaderfooter,
   imageHandler,
-  breadcrumb
+  breadcrumb,
 } from "./utils.mjs";
 
 import { addToCart } from "./cartUtils.mjs";
@@ -39,8 +39,8 @@ if (Array.isArray(wishlist) && wishlist.length > 0) {
     // Create the product image
     // imageHanndeler adds it reponsive
     const image = document.createElement("div");
-    image.innerHTML = imageHandler(product)
-    
+    image.innerHTML = imageHandler(product);
+
     // Create the product name
     const name = document.createElement("h2");
     name.classList.add("card__name");
