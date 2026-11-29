@@ -58,6 +58,28 @@ function renderListWithTemplate(
   parentElement.insertAdjacentHTML(position, htmlStrings.join(""));
 }
 
+function alertMessage(message, scroll = true) {
+  const mainElement = qs("main");
+  if (!mainElement) {
+    throw new Error("Cannot display an alert without a main element.");
+  }
+
+  const existingAlert = qs(".alert-message", mainElement);
+  if (existingAlert) {
+    existingAlert.remove();
+  }
+
+  const alert = document.createElement("section");
+  alert.classList.add("alert-message");
+  alert.setAttribute("role", "alert");
+  alert.textContent = message;
+  mainElement.prepend(alert);
+
+  if (scroll) {
+    window.scrollTo(0, 0);
+  }
+}
+
 // Render the header and footer tags with the text in the template.
 function renderWithTemplate(
   template,
@@ -233,6 +255,7 @@ export {
   updateCartCount,
   animateCartIcon,
   renderListWithTemplate,
+  alertMessage,
   renderWithTemplate,
   loadheaderfooter,
   imageHandler,

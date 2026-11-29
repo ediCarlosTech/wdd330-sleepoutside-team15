@@ -5,7 +5,7 @@ function convertToJson(res) {
   if (res.ok) {
     return res.json();
   } else {
-    throw new Error("Bad Response");
+    throw { name: 'servicesError', message: jsonResponse };
   }
 }
 
@@ -48,6 +48,10 @@ export default class ExternalServices {
     };
 
     const response = await fetch(url, options);
+
+    if (!response.ok) {
+      throw new Error(`Checkout failed with status ${response.status}`);
+    }
 
     return await response.json();
   }

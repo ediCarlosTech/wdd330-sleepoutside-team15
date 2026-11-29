@@ -240,6 +240,17 @@ p {
   font-weight: bold;
 }
 
+.alert-message {
+  margin: 1rem;
+  padding: 1rem;
+  border: 1px solid #d88;
+  border-left: 0.35rem solid #b33;
+  border-radius: 4px;
+  background-color: #fff1f0;
+  color: #7a1f1f;
+  font-weight: bold;
+}
+
 .mission {
   position: absolute;
   top: 1rem;

@@ -19,6 +19,7 @@ export default defineConfig({
         wishlist: resolve(__dirname, "src/wishlist/index.html"),
         // checkout page
         checkout: resolve(__dirname, "src/checkout/index.html"),
+        checkoutSuccess: resolve(__dirname, "src/checkout/success.html"),
       },
     },
   },

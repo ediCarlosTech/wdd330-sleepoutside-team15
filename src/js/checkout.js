@@ -1,4 +1,9 @@
-import { loadheaderfooter, breadcrumb } from "./utils.mjs";
+import {
+  loadheaderfooter,
+  breadcrumb,
+  setLocalStorage,
+  alertMessage,
+} from "./utils.mjs";
 import CheckoutProcess from "./CheckoutProcess.mjs";
 
 // Load header and footer
@@ -32,7 +37,14 @@ checkoutForm.addEventListener("submit", async (event) => {
 
   try {
     await checkout.checkout(checkoutForm);
+    setLocalStorage("so-cart", []);
+    window.location.assign("./success.html");
   } catch (error) {
     console.error("Checkout request failed:", error);
+    const message =
+      error instanceof Error
+        ? `We couldn't complete your order: ${error.message}`
+        : "We couldn't complete your order. Please try again.";
+    alertMessage(message);
   }
 });
