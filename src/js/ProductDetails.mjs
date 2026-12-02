@@ -303,9 +303,25 @@ export default class ProductDetails {
     // imageHandler(product);
     this.renderProductImages();
 
-    // Display product price
-    document.getElementById("productPrice").textContent =
-      `$${product.FinalPrice.toFixed(2)}`;
+    // Display the final price and, when discounted, the retail price and savings
+    const priceElement = document.getElementById("productPrice");
+    const finalPrice = document.createElement("span");
+    finalPrice.textContent = `$${product.FinalPrice.toFixed(2)}`;
+    priceElement.replaceChildren(finalPrice);
+
+    if (product.FinalPrice < product.SuggestedRetailPrice) {
+      const originalPrice = document.createElement("del");
+      originalPrice.classList.add("original-price");
+      originalPrice.textContent = `$${product.SuggestedRetailPrice.toFixed(2)}`;
+
+      const discountBadge = document.createElement("span");
+      discountBadge.classList.add("discount-badge");
+      discountBadge.textContent = `Save $${(
+        product.SuggestedRetailPrice - product.FinalPrice
+      ).toFixed(2)}`;
+
+      priceElement.append(" ", originalPrice, " ", discountBadge);
+    }
 
     // Display all available product colors
     this.renderProductColors();

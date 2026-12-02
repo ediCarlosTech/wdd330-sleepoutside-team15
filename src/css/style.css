@@ -427,6 +427,12 @@ p {
   margin: auto;
 }
 
+.product-detail .discount-badge {
+  position: static;
+  display: inline-block;
+  margin-left: 0.25em;
+}
+
 .product-detail img {
   width: 100%;
 }
