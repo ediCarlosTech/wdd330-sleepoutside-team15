@@ -1,0 +1,1 @@
+import{g as r,s as e,u as i,c as n}from"./utils-Dj8M0H-Y.js";const c=99;function f(s){let a=r("so-cart")||[];Array.isArray(a)||(a=[a]);const t=a.find(o=>o.Id===s.Id);t?t.qty=Math.min((t.qty||1)+1,c):a.push({...s,qty:1}),e("so-cart",a),i(),n()}export{f as a};
